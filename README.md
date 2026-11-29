@@ -37,6 +37,11 @@ lake build
 lake env lean Axioms.lean
 ```
 
+The GitHub workflow `.github/workflows/check.yml` checks the proofs with three kernels: the Lean
+kernel during the build, a second replay with `leanchecker`, and the independent type checker
+[nanoda](https://github.com/ammkrn/nanoda_lib) on an export made with
+[lean4export](https://github.com/leanprover/lean4export).
+
 The last command prints the axioms of the two main theorems: only `propext`, `Classical.choice`
 and `Quot.sound`. The code has no `sorry`. Lean `v4.34.1`, Mathlib revision `d13f23b7`.
 

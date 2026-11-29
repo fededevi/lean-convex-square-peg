@@ -1,0 +1,48 @@
+name: Check the proofs
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Kernel 1: Lean's own kernel checks each declaration during the build.
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: true
+
+      - name: Axioms of the main theorems
+        run: |
+          lake env lean Axioms.lean | tee axioms.txt
+          if grep -E "sorryAx|ofReduceBool|trustCompiler" axioms.txt; then
+            echo "A main theorem uses a nonstandard axiom."; exit 1
+          fi
+
+      # Kernel 2: replay every declaration through the kernel again, from the .olean files.
+      - name: Replay with leanchecker
+        run: lake env leanchecker InscribedSquare
+
+      # Kernel 3: nanoda, an independent type checker written in Rust.
+      - name: Build lean4export
+        run: |
+          git clone --depth 1 --branch v4.34.0 https://github.com/leanprover/lean4export.git ../lean4export
+          cp lean-toolchain ../lean4export/lean-toolchain
+          (cd ../lean4export && lake build)
+
+      - name: Export the main theorems and their dependencies
+        run: |
+          lake env ../lean4export/.lake/build/bin/lean4export InscribedSquare -- \
+            InscribedSquare.hasInscribedSquare_of_convex \
+            InscribedSquare.le_norm_of_square_subset_frontier_sharp > export.ndjson
+          ls -lh export.ndjson
+
+      - name: Check with nanoda
+        run: |
+          git clone --depth 1 https://github.com/ammkrn/nanoda_lib.git ../nanoda_lib
+          (cd ../nanoda_lib && cargo build --release)
+          ../nanoda_lib/target/release/nanoda_bin nanoda.json
