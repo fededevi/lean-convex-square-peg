@@ -1,0 +1,15 @@
+import InscribedSquare.Definitions.ConvexSlice
+import InscribedSquare.Definitions.Polygons
+import InscribedSquare.Definitions.SquareCount
+import InscribedSquare.Definitions.SupportNormal
+import InscribedSquare.Proofs.ContinuousChoice
+import InscribedSquare.Proofs.ConvexApproximation
+import InscribedSquare.Proofs.ConvexSlice
+import InscribedSquare.Proofs.ConvexSquare
+import InscribedSquare.Proofs.InscribedSquareSize
+import InscribedSquare.Proofs.IntermediateValue
+import InscribedSquare.Proofs.RhombusUniqueness
+import InscribedSquare.Proofs.SharpSquareSize
+import InscribedSquare.Proofs.SmoothConvexSquare
+import InscribedSquare.Proofs.StrictConvexApproximation
+import InscribedSquare.Proofs.SupportLine
