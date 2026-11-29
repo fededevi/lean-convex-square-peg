@@ -50,5 +50,6 @@ The proofs were written with AI assistance (Claude) and checked by Lean.
 
 ## License and citation
 
-MIT License, see `LICENSE`. If you use this work, please cite it as given in `LICENSE` and
+License: CC BY 4.0 (Creative Commons Attribution), see `LICENSE`. You may use and change this work
+if you give credit. Cite it as given in `LICENSE` and
 `CITATION.cff`: Federico Devigili, "A Lean 4 proof of the square peg theorem for convex curves", 2026, https://github.com/fededevi/lean-convex-square-peg.
