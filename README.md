@@ -42,3 +42,8 @@ and `Quot.sound`. The code has no `sorry`. Lean `v4.34.1`, Mathlib revision `d13
 
 We found no earlier Lean or Mathlib formalization of a square peg result. The search was short.
 The proofs were written with AI assistance (Claude) and checked by Lean.
+
+## License and citation
+
+MIT License, see `LICENSE`. If you use this work, please cite it as given in `LICENSE` and
+`CITATION.cff`: Federico Devigili, "A Lean 4 proof of the square peg theorem for convex curves", 2026, https://github.com/fededevi/lean-convex-square-peg.
